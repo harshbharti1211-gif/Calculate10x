@@ -1,6 +1,6 @@
 print("Hi! myself physics calculator (developed for class 10th numericals)")
 print("")
-response1 = input("so what kind of numericals do you want to solve light related or electricity? (reply in 'light' or 'electricity'):   ")
+response1 = input("so what kind of numericals do you want to solve light related or electricity? (reply in 'light' or 'electricity' and also sorry to say that our electricity calculation facility is still under development:   ")
 if response1.upper() == "LIGHT" :
     print("so you selected light !")
     response2 = input("so what you have to calculate for ? (mirror/ lens):  ")
@@ -19,7 +19,7 @@ if response1.upper() == "LIGHT" :
         elif responseY.lower() == "cm":
            unit = "centimetre(s)"
         else :
-           raise SystemExit("Invalid unit. Please run the program again and enter m or cm."         
+           raise SystemExit("Invalid unit. Please run the program again and enter m or cm." )        
         f="f"
         u="u"
         m="m"
