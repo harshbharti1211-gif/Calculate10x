@@ -19,7 +19,7 @@ if response1.upper() == "LIGHT" :
         elif responseY.lower() == "cm":
            unit = "centimetre(s)"
         else :
-           print("invalid response")      
+           raise SystemExit("Invalid unit. Please run the program again and enter m or cm."         
         f="f"
         u="u"
         m="m"
@@ -95,7 +95,7 @@ if response1.upper() == "LIGHT" :
               u = (-v/m)
               print(f"object distance (u): {u:.2f} {unit}")
             elif term_req == f:
-               f = v/(m-1)
+               f = v/(1-m)
                print(f"focal length (f): {f:.2f} {unit}")
             else:
               print("invalid option choosed!")  
@@ -108,7 +108,7 @@ if response1.upper() == "LIGHT" :
             term_req = input("what is the term required by you(rather than the given ones): ")       
             if term_req == m:
               m = -v/u
-              print(f"magnification distance (m): {m:.2f}")
+              print(f"magnification (m): {m:.2f}")
             elif term_req == f:
                f = ((u+v)/(u*v))**-1
                print(f"focal length (f): {f:.2f} {unit}")
@@ -133,8 +133,8 @@ if response1.upper() == "LIGHT" :
        unit = "metre(s)"
       elif responseY.lower() == "cm":
        unit = "centimetre(s)"
-      else :
-       print("invalid response")  
+      else:
+       raise SystemExit("Invalid unit. Please run the program again and enter m or cm.")
 
 
       if responseX.lower() == "lens":
@@ -230,7 +230,7 @@ if response1.upper() == "LIGHT" :
             term_req = input("what is the term required by you(rather than the given ones): ")       
             if term_req == m:
               m = v/u
-              print(f"object distance (m): {m:.2f}")
+              print(f"magnification (m): {m:.2f}")
             elif term_req == f:
               f = ((u-v)/(u*v))**-1
               print(f"focal length (f): {f:.2f} {unit}")
