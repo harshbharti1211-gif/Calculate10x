@@ -1,2 +1,3 @@
 # physics_calculator10
-hi, i'm harsh bharti. I love to do coding. this program is under development 
+Class 10 CBSE Physics CLI calculator for mirror and lens numericals in Python.
+
