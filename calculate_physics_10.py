@@ -312,3 +312,5 @@ elif response1.upper()== "ELECTRICITY":
 
 
         return {"Voltage": V, "Current": I, "Resistance": R, "Charge": Q, "Power": P, "Heat": H, "Time":t, "Work done":W,"length of wire":l,"area of crossection":a,"Resistivity":rho}   
+    result = functions(V=V, I=I, R=R, Q=Q, t=t, P=P, H=H, W=W, l=l, a=a, rho=rho)
+    print(result)    
