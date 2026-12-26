@@ -1,6 +1,15 @@
 print("Hi! myself physics calculator (developed for class 10th numericals)")
 print("")
-response1 = input("so what kind of numericals do you want to solve light related or electricity? (reply in 'light' or 'electricity' and also sorry to say that our electricity calculation facility is still under development:   ")
+def get_val(prompt):
+  while True:
+    val = input(prompt).strip()
+    if val == "":
+      return None
+    try:
+      return float(val)
+    except ValueError:
+      print("Enter a number or press Enter to skip.")
+response1 = input("so what kind of numericals do you want to solve light related or electricity? (reply in 'light' or 'electricity'):   ")
 if response1.upper() == "LIGHT" :
     print("so you selected light !")
     response2 = input("so what you have to calculate for ? (mirror/ lens):  ")
@@ -19,7 +28,7 @@ if response1.upper() == "LIGHT" :
         elif responseY.lower() == "cm":
            unit = "centimetre(s)"
         else :
-           raise SystemExit("Invalid unit. Please run the program again and enter m or cm." )        
+           print("invalid response")      
         f="f"
         u="u"
         m="m"
@@ -95,7 +104,7 @@ if response1.upper() == "LIGHT" :
               u = (-v/m)
               print(f"object distance (u): {u:.2f} {unit}")
             elif term_req == f:
-               f = v/(1-m)
+               f = v/(m-1)
                print(f"focal length (f): {f:.2f} {unit}")
             else:
               print("invalid option choosed!")  
@@ -108,7 +117,7 @@ if response1.upper() == "LIGHT" :
             term_req = input("what is the term required by you(rather than the given ones): ")       
             if term_req == m:
               m = -v/u
-              print(f"magnification (m): {m:.2f}")
+              print(f"magnification distance (m): {m:.2f}")
             elif term_req == f:
                f = ((u+v)/(u*v))**-1
                print(f"focal length (f): {f:.2f} {unit}")
@@ -133,8 +142,8 @@ if response1.upper() == "LIGHT" :
        unit = "metre(s)"
       elif responseY.lower() == "cm":
        unit = "centimetre(s)"
-      else:
-       raise SystemExit("Invalid unit. Please run the program again and enter m or cm.")
+      else :
+       print("invalid response")  
 
 
       if responseX.lower() == "lens":
@@ -230,7 +239,7 @@ if response1.upper() == "LIGHT" :
             term_req = input("what is the term required by you(rather than the given ones): ")       
             if term_req == m:
               m = v/u
-              print(f"magnification (m): {m:.2f}")
+              print(f"object distance (m): {m:.2f}")
             elif term_req == f:
               f = ((u-v)/(u*v))**-1
               print(f"focal length (f): {f:.2f} {unit}")
@@ -244,3 +253,62 @@ if response1.upper() == "LIGHT" :
        print("write it correctly.")
 
 
+
+elif response1.upper()== "ELECTRICITY":
+    print("so you selected electricity")
+
+    V = get_val("Voltage (V): ")
+    I = get_val("Current (I): ")
+    R = get_val("Resistance (R): ")
+    t = get_val("Time (t): ")
+    Q = get_val("Charge (Q): ")
+    P = get_val("Power (P): ")
+    H = get_val("Heat (H): ")
+    W = get_val("work (W): ")
+    l = get_val("lenght of conductor (l): ") 
+    a = get_val("area of C.s (a): ")
+    rho = get_val("resistivity (rho): ")
+    def functions(V=None,I=None,R=None,Q=None,t=None,P=None,H=None,W=None,l=None,a=None,rho=None):
+        for i in range(2):
+            # I=Q/t
+            if I is None and Q is not None and t is not None:
+                I = Q/t 
+            elif Q is None and I is not None and t is not None:   
+                Q = I*t 
+            elif t is None and Q is not None and I is not None: 
+                t = Q/I
+            
+            # V = W/Q
+            if V is None and Q is not None and W is not None:
+                V=W/Q
+            elif Q is None and W is not None and V is not None:  
+                Q = W/V
+            elif W is None and Q is not None and V is not None:
+                W = Q*V
+
+            # V=IR
+            if V is None and I is not None and R is not None:
+                V = I*R
+            elif I is None and R is not None and V is not None:   
+                I = V/R 
+            elif R is None and I is not None and V is not None: 
+                R = V/I
+
+            # R = ρl/a
+            if R is None and rho is not None and l is not None and a is not None:
+                R = rho * l/a
+            elif a is None and rho is not None and l is not None and R is not None:
+                a = rho * l/R
+            elif rho is None and R is not None and l is not None and a is not None:
+                rho = R * a/l
+            elif l is None and rho is not None and R is not None and a is not None:   
+                l = R * a/rho
+
+            #power
+            if P is None and I is not None and V is not None:
+                P = V * I
+            if H is None and P is not None and t is not None:
+                H = P * t    
+
+
+        return {"Voltage": V, "Current": I, "Resistance": R, "Charge": Q, "Power": P, "Heat": H, "Time":t, "Work done":W,"length of wire":l,"area of crossection":a,"Resistivity":rho}   
